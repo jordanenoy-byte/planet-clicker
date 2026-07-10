@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planet Clicker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Start Screen -->
+  <section id="start-screen" class="screen active">
+    <div class="nebula-bg" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="start-content">
+      <h1 class="brand">Planet Clicker</h1>
+      <p class="start-hint">Click the nebula to begin your journey</p>
+      <button id="start-btn" class="nebula-click-zone" aria-label="Start game">
+        <span class="nebula-glow"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Game Screen -->
+  <section id="game-screen" class="screen">
+    <div class="milky-way" aria-hidden="true"></div>
+    <div class="stars dense" aria-hidden="true"></div>
+
+    <header class="hud">
+      <div class="hud-left">
+        <h1 class="brand-small">Planet Clicker</h1>
+        <p class="planet-label">Current: <span id="planet-name">Earth</span></p>
+      </div>
+      <div class="hud-center">
+        <p class="score-label">Points</p>
+        <p id="score" class="score">0</p>
+        <p class="pps">+<span id="pps">0</span>/sec · <span id="ppc">1</span>/click</p>
+      </div>
+      <div class="hud-right">
+        <p class="progress-label">Journey</p>
+        <div id="planet-progress" class="planet-progress"></div>
+      </div>
+    </header>
+
+    <main class="play-area">
+      <div class="planet-stage">
+        <button id="planet" class="planet earth" type="button" aria-label="Click the planet">
+          <span class="planet-surface"></span>
+          <span class="planet-atmosphere"></span>
+          <span class="planet-shine"></span>
+          <span class="planet-rings" hidden></span>
+        </button>
+        <p id="finale-hint" class="finale-hint hidden">
+          Manual clicks only — reach <strong>100</strong> · <span id="mercury-clicks">0</span>/100
+        </p>
+      </div>
+
+      <aside class="shop" aria-label="Shop">
+        <h2>Shop</h2>
+        <p class="shop-sub">Spend points to earn faster</p>
+        <div id="shop-items" class="shop-items"></div>
+        <button id="next-planet-btn" class="next-planet-btn" type="button" disabled>
+          Travel to next planet
+        </button>
+      </aside>
+    </main>
+
+    <div id="floating-powerup" class="floating-powerup hidden" role="button" tabindex="0" aria-label="Grab auto-clicker power-up">
+      <span class="powerup-icon" aria-hidden="true"></span>
+      <span class="powerup-label">Auto</span>
+    </div>
+
+    <div id="powerup-banner" class="powerup-banner hidden">
+      Auto-clicker active: <span id="powerup-timer">60</span>s
+    </div>
+
+    <p class="controls-hint">Click the planet or press <kbd>Space</kbd></p>
+  </section>
+
+  <!-- Win Screen -->
+  <section id="win-screen" class="screen">
+    <div class="milky-way" aria-hidden="true"></div>
+    <div class="stars dense" aria-hidden="true"></div>
+    <div class="win-content">
+      <div class="trophy" aria-hidden="true">
+        <div class="trophy-cup"></div>
+        <div class="trophy-stem"></div>
+        <div class="trophy-base"></div>
+        <div class="trophy-glow"></div>
+      </div>
+      <h1 class="brand">The End</h1>
+      <p class="win-message">You conquered every planet and claimed the trophy.</p>
+      <p class="win-sub">Planet Clicker — journey complete.</p>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
